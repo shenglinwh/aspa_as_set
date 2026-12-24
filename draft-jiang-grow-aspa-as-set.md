@@ -19,11 +19,11 @@
 # Change the file extension to match the format (.xml for XML, etc...)
 #
 ###
-title: "TODO - Your title"
-abbrev: "TODO - Abbreviation"
+title: "Using ASPA-Derived Pseudo AS-SETs for BGP Customer Route Filtering"
+abbrev: "ASPA-Derived AS-SETs"
 category: info
 
-docname: draft-todo-yourname-protocol-latest
+docname: draft-jiang-grow-aspa-as-set-latest
 submissiontype: IETF  # also: "independent", "editorial", "IAB", or "IRTF"
 number:
 date:
@@ -45,9 +45,23 @@ venue:
 
 author:
  -
-    fullname: Your Name Here
-    organization: Your Organization Here
-    email: your.email@example.com
+    fullname: "Shenglin Jiang"
+    organization: Zhongguancun Laboratory
+    city: Beijing
+    country: China
+    email: "jiangshl@zgclab.edu.cn"
+ -
+    fullname: "Ke Xu"
+    organization: Tsinghua University
+    city: Beijing
+    country: China
+    email: "xuke@tsinghua.edu.cn"
+ -
+    fullname: "Xiaoliang Wang"
+    organization: Tsinghua University
+    city: Beijing
+    country: China
+    email: "wangxiaoliang0623@foxmail.com"
 
 normative:
 
