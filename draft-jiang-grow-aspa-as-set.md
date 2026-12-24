@@ -84,7 +84,7 @@ A transit provider can use an Internet Routing Registry (IRR) AS-SET supplied by
 
 When a customer begins providing transit to a downstream AS, a delay in adding the downstream ASN to the AS-SET can cause the provider to reject legitimate routes. Conversely, an entry that remains after transit service ends can leave the filter more permissive than intended.
 
-An Autonomous System Provider Authorization (ASPA) object in the Resource Public Key Infrastructure (RPKI) identifies the providers authorized by the holder of an ASN. Validated ASPA data can also be used to identify the ASes that list a given AS as a provider. This document defines a name for the resulting set of ASNs so that an operator can reference it in a Routing Policy Specification Language (RPSL) as-set object or directly in a routing policy.
+An Autonomous System Provider Authorization (ASPA) object in the Resource Public Key Infrastructure (RPKI) identifies the providers authorized by the holder of an ASN. Validated ASPA data can also be used to identify the ASes that list a given AS as a provider. This document defines a name for the resulting set of ASNs so that an operator can reference it in a Routing Policy Specification Language (RPSL) AS-SET or directly in a routing policy.
 
 This document specifies the naming convention, membership criteria, and requirements for IRR implementations. It also describes operational practices for constructing customer route filters for IPv4 and IPv6 unicast. It defines no new RPKI signed object, RPSL object class, or BGP protocol extension.
 
@@ -100,7 +100,7 @@ In this document, AS-SET denotes an RPSL as-set object as defined in Section 5.1
 
 An ASPA-derived pseudo AS-SET (hereafter, pseudo AS-SET) is a named set of ASNs whose membership is derived from validated ASPA data as specified in Section 3.2.
 
-The referenced AS is the AS identified by the ASN in the name of a pseudo AS-SET. A referring AS-SET is an RPSL as-set object whose members attribute includes that name.
+The referenced AS is the AS identified by the ASN in the name of a pseudo AS-SET. A referring AS-SET is an AS-SET whose members attribute includes that name.
 
 A filter consumer is an operator that uses an AS-SET to construct a BGP import filter for routes received from a customer.
 
@@ -118,7 +118,7 @@ Here, `<number>` denotes the ASN of the referenced AS in asplain notation {{!RFC
 
 The fixed suffix AS-ASPA identifies the pseudo AS-SET. The name has the same meaning in all IRRs.
 
-The name conforms to the hierarchical naming syntax of {{!RFC2622}}. Maintainers MUST NOT use this form for new, manually populated as-set objects.
+The name conforms to the hierarchical naming syntax of {{!RFC2622}}. Maintainers MUST NOT use this form for new, manually populated AS-SETs.
 
 ## Membership
 
@@ -132,7 +132,7 @@ D becomes a member when P first appears in the validated provider set for D. D c
 
 ## Requirements for IRR Implementations
 
-IRR implementations MUST support the naming convention in Section 3.1 and the membership criteria in Section 3.2. They MUST support references to a pseudo AS-SET in the members attribute of an RPSL as-set object and MUST support direct references wherever a routing policy permits an AS-SET name.
+IRR implementations SHOULD support the naming convention in Section 3.1 and the membership criteria in Section 3.2. They SHOULD support references to a pseudo AS-SET in the members attribute of an AS-SET and SHOULD support direct references wherever a routing policy permits an AS-SET name.
 
 The operator of the referenced AS need not register the pseudo AS-SET or maintain a list of its members. Given the same validated ASPA data, IRR implementations derive the same membership for a given name.
 
@@ -140,7 +140,7 @@ The operator of the referenced AS need not register the pseudo AS-SET or maintai
 
 ## Explicit References
 
-A maintainer MAY include the name of a pseudo AS-SET in the members attribute of an RPSL as-set object. The reference contributes all current members of the pseudo AS-SET. Changes to that membership require no modification to the referring object.
+A maintainer MAY include the name of a pseudo AS-SET in the members attribute of an AS-SET. The reference contributes all current members of the pseudo AS-SET. Changes to that membership require no modification to the referring object.
 
 A filter consumer SHOULD NOT add ASPA-derived members to a customer route filter unless the applicable AS-SET or routing policy explicitly references the pseudo AS-SET. The presence of an ASN in an AS-SET name or in a list of members does not constitute such a reference.
 
