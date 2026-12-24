@@ -44,6 +44,12 @@ author:
     country: China
     email: "xuke@tsinghua.edu.cn"
  -
+    fullname: "Qi Li"
+    organization: Tsinghua University
+    city: Beijing
+    country: China
+    email: "qli01@tsinghua.edu.cn"
+ -
     fullname: "Xiaoliang Wang"
     organization: Tsinghua University
     city: Beijing
