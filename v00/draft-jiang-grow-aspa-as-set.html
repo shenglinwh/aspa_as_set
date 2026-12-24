@@ -9,12 +9,15 @@
 <meta content="Ke Xu" name="author">
 <meta content="Xiaoliang Wang" name="author">
 <meta content="
-       TODO Abstract 
+       Internet Routing Registry (IRR) AS-SETs are widely used by network operators to construct BGP customer route filters. Maintaining accurate and complete AS-SETs can be operationally challenging, particularly in networks with frequently changing customer relationships. 
+       This document describes the use of ASPA-derived pseudo AS-SETs, which dynamically represent sets of Autonomous Systems derived from validated Autonomous System Provider Authorization (ASPA) data. 
+       Network operators can explicitly reference these pseudo AS-SETs alongside conventional IRR AS-SETs to construct customer route filters. This approach allows operators to selectively incorporate ASPA information into existing IRR-based filtering practices while retaining control over the composition of individual AS-SETs. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
-<meta content="next generation" name="keyword">
-<meta content="unicorn" name="keyword">
-<meta content="AI-native" name="keyword">
+<meta content="ASPA" name="keyword">
+<meta content="BGP" name="keyword">
+<meta content="RPKI" name="keyword">
+<meta content="IRR" name="keyword">
 <meta content="draft-jiang-grow-aspa-as-set-latest" name="ietf.draft">
 <!-- Generator version information:
   xml2rfc 3.35.0
@@ -1065,7 +1068,7 @@ svg {
 <time datetime="2026-12-24" class="published">24 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
-<dd class="intended-status">Informational</dd>
+<dd class="intended-status">Best Current Practice</dd>
 <dt class="label-expires">Expires:</dt>
 <dd class="expires"><time datetime="2027-06-27">27 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
@@ -1088,7 +1091,9 @@ svg {
 <h1 id="title">Using ASPA-Derived Pseudo AS-SETs for BGP Customer Route Filtering</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">TODO Abstract<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">Internet Routing Registry (IRR) AS-SETs are widely used by network operators to construct BGP customer route filters. Maintaining accurate and complete AS-SETs can be operationally challenging, particularly in networks with frequently changing customer relationships.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">This document describes the use of ASPA-derived pseudo AS-SETs, which dynamically represent sets of Autonomous Systems derived from validated Autonomous System Provider Authorization (ASPA) data.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-3">Network operators can explicitly reference these pseudo AS-SETs alongside conventional IRR AS-SETs to construct customer route filters. This approach allows operators to selectively incorporate ASPA information into existing IRR-based filtering practices while retaining control over the composition of individual AS-SETs.<a href="#section-abstract-3" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1157,89 +1162,355 @@ svg {
             <p id="section-toc.1-1.1.1" class="keepWithNext"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
-            <p id="section-toc.1-1.2.1" class="keepWithNext"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-conventions-and-definitions" class="internal xref">Conventions and Definitions</a></p>
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-terminology-and-conventions" class="internal xref">Terminology and Conventions</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.1">
+                <p id="section-toc.1-1.2.2.1.1" class="keepWithNext"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-requirements-language" class="internal xref">Requirements Language</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.2">
+                <p id="section-toc.1-1.2.2.2.1" class="keepWithNext"><a href="#section-2.2" class="auto internal xref">2.2</a>.  <a href="#name-terms" class="internal xref">Terms</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
-            <p id="section-toc.1-1.3.1" class="keepWithNext"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-the-aspa-derived-pseudo-as-" class="internal xref">The ASPA-Derived Pseudo AS-SET</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-global-naming-convention" class="internal xref">Global Naming Convention</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-membership" class="internal xref">Membership</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-requirements-for-irr-implem" class="internal xref">Requirements for IRR Implementations</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
-            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-recommended-operational-pra" class="internal xref">Recommended Operational Practices</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.1">
+                <p id="section-toc.1-1.4.2.1.1"><a href="#section-4.1" class="auto internal xref">4.1</a>.  <a href="#name-explicit-references" class="internal xref">Explicit References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.2">
+                <p id="section-toc.1-1.4.2.2.1"><a href="#section-4.2" class="auto internal xref">4.2</a>.  <a href="#name-combining-explicit-and-aspa" class="internal xref">Combining Explicit and ASPA-Derived Membership</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.3">
+                <p id="section-toc.1-1.4.2.3.1"><a href="#section-4.3" class="auto internal xref">4.3</a>.  <a href="#name-direct-use-in-routing-polic" class="internal xref">Direct Use in Routing Policy</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.4">
+                <p id="section-toc.1-1.4.2.4.1"><a href="#section-4.4" class="auto internal xref">4.4</a>.  <a href="#name-customer-route-filtering" class="internal xref">Customer Route Filtering</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4.2.5">
+                <p id="section-toc.1-1.4.2.5.1"><a href="#section-4.5" class="auto internal xref">4.5</a>.  <a href="#name-deployment-considerations" class="internal xref">Deployment Considerations</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-operational-example" class="internal xref">Operational Example</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
 </section>
 </div>
-<div id="intro">
+<div id="introduction">
 <section id="section-1">
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">TODO Introduction<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-1">A transit provider can use an Internet Routing Registry (IRR) AS-SET supplied by a customer to construct a Border Gateway Protocol (BGP) import filter <span>[<a href="#RFC7454" class="cite xref">RFC7454</a>]</span> <span>[<a href="#I-D.ietf-grow-routing-ops-sec-inform" class="cite xref">I-D.ietf-grow-routing-ops-sec-inform</a>]</span>. The set identifies the autonomous systems (ASes) expected to originate the routes advertised by the customer. The provider uses the resulting AS numbers (ASNs) to obtain the prefixes associated with each origin AS.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">When a customer begins providing transit to a downstream AS, a delay in adding the downstream ASN to the AS-SET can cause the provider to reject legitimate routes. Conversely, an entry that remains after transit service ends can leave the filter more permissive than intended.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">An Autonomous System Provider Authorization (ASPA) object in the Resource Public Key Infrastructure (RPKI) identifies the providers authorized by the holder of an ASN. Validated ASPA data can also be used to identify the ASes that list a given AS as a provider. This document defines a name for the resulting set of ASNs so that an operator can reference it in a Routing Policy Specification Language (RPSL) as-set object or directly in a routing policy.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This document specifies the naming convention, membership criteria, and requirements for IRR implementations. It also describes operational practices for constructing customer route filters for IPv4 and IPv6 unicast. It defines no new RPKI signed object, RPSL object class, or BGP protocol extension.<a href="#section-1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="conventions-and-definitions">
+<div id="terminology-and-conventions">
 <section id="section-2">
-      <h2 id="name-conventions-and-definitions">
-<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-conventions-and-definitions" class="section-name selfRef">Conventions and Definitions</a>
+      <h2 id="name-terminology-and-conventions">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-terminology-and-conventions" class="section-name selfRef">Terminology and Conventions</a>
       </h2>
-<p id="section-2-1">The key words "<span class="bcp14">MUST</span>", "<span class="bcp14">MUST NOT</span>", "<span class="bcp14">REQUIRED</span>", "<span class="bcp14">SHALL</span>", "<span class="bcp14">SHALL NOT</span>", "<span class="bcp14">SHOULD</span>", "<span class="bcp14">SHOULD NOT</span>", "<span class="bcp14">RECOMMENDED</span>", "<span class="bcp14">NOT RECOMMENDED</span>",
-"<span class="bcp14">MAY</span>", and "<span class="bcp14">OPTIONAL</span>" in this document are to be interpreted as
-described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they
-appear in all capitals, as shown here.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<div id="requirements-language">
+<section id="section-2.1">
+        <h3 id="name-requirements-language">
+<a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-requirements-language" class="section-name selfRef">Requirements Language</a>
+        </h3>
+<p id="section-2.1-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals, as shown here.<a href="#section-2.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="security">
+<div id="terms">
+<section id="section-2.2">
+        <h3 id="name-terms">
+<a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-terms" class="section-name selfRef">Terms</a>
+        </h3>
+<p id="section-2.2-1">In this document, AS-SET denotes an RPSL as-set object as defined in Section 5.1 of <span>[<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>. The members attribute can list ASNs and the names of other AS-SETs. The BGP AS_SET path segment <span>[<a href="#RFC9774" class="cite xref">RFC9774</a>]</span> is distinct from the RPSL object.<a href="#section-2.2-1" class="pilcrow">¶</a></p>
+<p id="section-2.2-2">An ASPA-derived pseudo AS-SET (hereafter, pseudo AS-SET) is a named set of ASNs whose membership is derived from validated ASPA data as specified in Section 3.2.<a href="#section-2.2-2" class="pilcrow">¶</a></p>
+<p id="section-2.2-3">The referenced AS is the AS identified by the ASN in the name of a pseudo AS-SET. A referring AS-SET is an RPSL as-set object whose members attribute includes that name.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
+<p id="section-2.2-4">A filter consumer is an operator that uses an AS-SET to construct a BGP import filter for routes received from a customer.<a href="#section-2.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="the-aspa-derived-pseudo-as-set">
 <section id="section-3">
-      <h2 id="name-security-considerations">
-<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      <h2 id="name-the-aspa-derived-pseudo-as-">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-the-aspa-derived-pseudo-as-" class="section-name selfRef">The ASPA-Derived Pseudo AS-SET</a>
       </h2>
-<p id="section-3-1">TODO Security<a href="#section-3-1" class="pilcrow">¶</a></p>
+<div id="global-naming-convention">
+<section id="section-3.1">
+        <h3 id="name-global-naming-convention">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-global-naming-convention" class="section-name selfRef">Global Naming Convention</a>
+        </h3>
+<p id="section-3.1-1">Operators and IRR implementations MUST use the following form for the name of a pseudo AS-SET.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-3.1-2">
+<pre>
+AS&lt;number&gt;:AS-ASPA
+</pre><a href="#section-3.1-2" class="pilcrow">¶</a>
+</div>
+<p id="section-3.1-3">Here, <code>&lt;number&gt;</code> denotes the ASN of the referenced AS in asplain notation <span>[<a href="#RFC5396" class="cite xref">RFC5396</a>]</span>. For example, the pseudo AS-SET for AS200 is named AS200:AS-ASPA.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.1-4">The fixed suffix AS-ASPA identifies the pseudo AS-SET. The name has the same meaning in all IRRs.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1-5">The name conforms to the hierarchical naming syntax of <span>[<a href="#RFC2622" class="cite xref">RFC2622</a>]</span>. Maintainers MUST NOT use this form for new, manually populated as-set objects.<a href="#section-3.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="iana">
+<div id="membership">
+<section id="section-3.2">
+        <h3 id="name-membership">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-membership" class="section-name selfRef">Membership</a>
+        </h3>
+<p id="section-3.2-1">Let P denote the ASN of the referenced AS and D an ASN distinct from P. D is a member of the pseudo AS-SET for P if and only if authorized(D, P) returns Provider+. The provider authorization function is defined in <span>[<a href="#I-D.ietf-sidrops-aspa-verification" class="cite xref">I-D.ietf-sidrops-aspa-verification</a>]</span>. Its input for D is the union of the provider sets from valid ASPA objects for D, as specified in <span>[<a href="#I-D.ietf-sidrops-aspa-profile" class="cite xref">I-D.ietf-sidrops-aspa-profile</a>]</span>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">The relevant provider authorization is issued by D. P need not publish an ASPA for D to be a member. P is not a member of its own pseudo AS-SET.<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<p id="section-3.2-3">Membership is not transitive. If E lists D as a provider and D lists P as a provider, E belongs to the pseudo AS-SET for P only if E also lists P.<a href="#section-3.2-3" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">D becomes a member when P first appears in the validated provider set for D. D ceases to be a member when that set no longer includes P.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="requirements-for-irr-implementations">
+<section id="section-3.3">
+        <h3 id="name-requirements-for-irr-implem">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-requirements-for-irr-implem" class="section-name selfRef">Requirements for IRR Implementations</a>
+        </h3>
+<p id="section-3.3-1">IRR implementations MUST support the naming convention in Section 3.1 and the membership criteria in Section 3.2. They MUST support references to a pseudo AS-SET in the members attribute of an RPSL as-set object and MUST support direct references wherever a routing policy permits an AS-SET name.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">The operator of the referenced AS need not register the pseudo AS-SET or maintain a list of its members. Given the same validated ASPA data, IRR implementations derive the same membership for a given name.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="recommended-operational-practices">
 <section id="section-4">
-      <h2 id="name-iana-considerations">
-<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      <h2 id="name-recommended-operational-pra">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-recommended-operational-pra" class="section-name selfRef">Recommended Operational Practices</a>
       </h2>
-<p id="section-4-1">This document has no IANA actions.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<div id="explicit-references">
+<section id="section-4.1">
+        <h3 id="name-explicit-references">
+<a href="#section-4.1" class="section-number selfRef">4.1. </a><a href="#name-explicit-references" class="section-name selfRef">Explicit References</a>
+        </h3>
+<p id="section-4.1-1">A maintainer MAY include the name of a pseudo AS-SET in the members attribute of an RPSL as-set object. The reference contributes all current members of the pseudo AS-SET. Changes to that membership require no modification to the referring object.<a href="#section-4.1-1" class="pilcrow">¶</a></p>
+<p id="section-4.1-2">A filter consumer SHOULD NOT add ASPA-derived members to a customer route filter unless the applicable AS-SET or routing policy explicitly references the pseudo AS-SET. The presence of an ASN in an AS-SET name or in a list of members does not constitute such a reference.<a href="#section-4.1-2" class="pilcrow">¶</a></p>
+<p id="section-4.1-3">Before adding a reference, the maintainer SHOULD determine whether the intended routing policy permits the inclusion of all current and future members of the pseudo AS-SET.<a href="#section-4.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="sec-normative-references">
+<div id="combining-explicit-and-aspa-derived-membership">
+<section id="section-4.2">
+        <h3 id="name-combining-explicit-and-aspa">
+<a href="#section-4.2" class="section-number selfRef">4.2. </a><a href="#name-combining-explicit-and-aspa" class="section-name selfRef">Combining Explicit and ASPA-Derived Membership</a>
+        </h3>
+<p id="section-4.2-1">During partial deployment of ASPA, maintainers SHOULD retain conventional entries for intended origin ASes that are absent from the pseudo AS-SET. These can include ASes that have not published an ASPA and ASes that receive transit indirectly. To include routes originated by the referenced AS itself, the maintainer can list its ASN explicitly.<a href="#section-4.2-1" class="pilcrow">¶</a></p>
+<p id="section-4.2-2">A maintainer MAY explicitly list an ASN that is also a member of the pseudo AS-SET. The explicit entry preserves the ASN's membership in the referring AS-SET if the provider authorization is withdrawn. Operators SHOULD NOT infer that an explicit entry is obsolete solely because the ASN is absent from the pseudo AS-SET.<a href="#section-4.2-2" class="pilcrow">¶</a></p>
+<p id="section-4.2-3">Removing an explicit entry likewise has no effect on membership while the pseudo AS-SET still includes the ASN. When withdrawing an origin AS from a filter, operators SHOULD check both sources of membership.<a href="#section-4.2-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="direct-use-in-routing-policy">
+<section id="section-4.3">
+        <h3 id="name-direct-use-in-routing-polic">
+<a href="#section-4.3" class="section-number selfRef">4.3. </a><a href="#name-direct-use-in-routing-polic" class="section-name selfRef">Direct Use in Routing Policy</a>
+        </h3>
+<p id="section-4.3-1">An operator MAY use the name of a pseudo AS-SET directly in a routing policy. The membership criteria in Section 3.2 apply unchanged.<a href="#section-4.3-1" class="pilcrow">¶</a></p>
+<p id="section-4.3-2">Before using a pseudo AS-SET as the sole source of origin ASNs, the operator SHOULD verify that it covers all intended origins. In particular, such a policy excludes routes originated by the referenced AS itself.<a href="#section-4.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="customer-route-filtering">
+<section id="section-4.4">
+        <h3 id="name-customer-route-filtering">
+<a href="#section-4.4" class="section-number selfRef">4.4. </a><a href="#name-customer-route-filtering" class="section-name selfRef">Customer Route Filtering</a>
+        </h3>
+<p id="section-4.4-1">For each origin ASN, the filter consumer determines the permitted prefixes and prefix lengths using its existing sources of routing policy information. These sources can include IRR route and route6 objects <span>[<a href="#RFC2622" class="cite xref">RFC2622</a>]</span> <span>[<a href="#RFC4012" class="cite xref">RFC4012</a>]</span>.<a href="#section-4.4-1" class="pilcrow">¶</a></p>
+<p id="section-4.4-2">A filter consumer MUST NOT accept a route solely because its origin ASN is a member of a pseudo AS-SET. The consumer SHOULD apply the same prefix, prefix length, origin, AS path, and service-specific checks to routes from ASPA-derived members as to routes from explicitly listed members. This document does not modify route origin validation <span>[<a href="#RFC6811" class="cite xref">RFC6811</a>]</span> or ASPA-based validation of the BGP AS_PATH attribute <span>[<a href="#I-D.ietf-sidrops-aspa-verification" class="cite xref">I-D.ietf-sidrops-aspa-verification</a>]</span>.<a href="#section-4.4-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="deployment-considerations">
+<section id="section-4.5">
+        <h3 id="name-deployment-considerations">
+<a href="#section-4.5" class="section-number selfRef">4.5. </a><a href="#name-deployment-considerations" class="section-name selfRef">Deployment Considerations</a>
+        </h3>
+<p id="section-4.5-1">Before deploying a reference, the maintainer and filter consumer SHOULD verify that the IRRs and filter generation tools in use support the naming convention and membership criteria in Section 3. Acceptance of the name as syntactically valid RPSL does not establish support for the pseudo AS-SET.<a href="#section-4.5-1" class="pilcrow">¶</a></p>
+<p id="section-4.5-2">Operators SHOULD compare the origin ASNs and prefix filters generated with and without the reference. They SHOULD verify that the resulting changes are consistent with the intended import policy.<a href="#section-4.5-2" class="pilcrow">¶</a></p>
+<p id="section-4.5-3">A change in validated ASPA data can alter a filter even when the referring AS-SET has not changed. Operators SHOULD monitor such changes and SHOULD record the source of each addition to or removal from the filter.<a href="#section-4.5-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="operational-example">
 <section id="section-5">
-      <h2 id="name-normative-references">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+      <h2 id="name-operational-example">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-operational-example" class="section-name selfRef">Operational Example</a>
       </h2>
+<p id="section-5-1">AS64496 provides transit to AS64497, AS64498, and AS64500. Its upstream provider uses AS64496:AS-CUSTOMERS to construct an import filter for routes received from AS64496. The ASNs in this example are reserved for documentation <span>[<a href="#RFC5398" class="cite xref">RFC5398</a>]</span>.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-5-2">AS64498 has two providers. AS64499 receives transit from AS64497, and AS64500 has not published an ASPA. The following table shows the initial ASPA data.<a href="#section-5-2" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5-3">
+<pre>
+Customer AS       Providers in validated ASPA data
+AS64497           AS64496
+AS64498           AS64496, AS64501
+AS64499           AS64497
+AS64500           No attestation
+</pre><a href="#section-5-3" class="pilcrow">¶</a>
+</div>
+<p id="section-5-4">The pseudo AS-SET AS64496:AS-ASPA contains AS64497 and AS64498. AS64499 lists only AS64497 as a provider and is therefore not a member.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-5">AS64496 lists its own ASN and AS64500 explicitly and references AS64496:AS-ASPA. The following RPSL excerpt shows the relevant attributes.<a href="#section-5-5" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5-6">
+<pre>
+as-set:     AS64496:AS-CUSTOMERS
+members:    AS64496, AS64500
+members:    AS64496:AS-ASPA
+</pre><a href="#section-5-6" class="pilcrow">¶</a>
+</div>
+<p id="section-5-7">The upstream provider initially obtains four origin ASNs. The following table shows how the effective membership changes as downstream ASes publish ASPAs. The RPSL object remains unchanged throughout the example.<a href="#section-5-7" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5-8">
+<pre>
+Initial state
+  AS64496:AS-ASPA       AS64497, AS64498
+  AS64496:AS-CUSTOMERS  AS64496, AS64497, AS64498, AS64500
+
+AS64502 lists AS64496
+  AS64496:AS-ASPA       AS64497, AS64498, AS64502
+  AS64496:AS-CUSTOMERS  AS64496, AS64497, AS64498, AS64500, AS64502
+
+AS64500 also lists AS64496
+  AS64496:AS-ASPA       AS64497, AS64498, AS64500, AS64502
+  AS64496:AS-CUSTOMERS  AS64496, AS64497, AS64498, AS64500, AS64502
+</pre><a href="#section-5-8" class="pilcrow">¶</a>
+</div>
+<p id="section-5-9">Once the validated ASPA data reflects the authorization by AS64502, the upstream provider can identify AS64502 as a candidate origin without waiting for an update to AS64496:AS-CUSTOMERS.<a href="#section-5-9" class="pilcrow">¶</a></p>
+<p id="section-5-10">When AS64500 subsequently lists AS64496 as a provider, the pseudo AS-SET gains a member. The set of candidate origins remains unchanged because AS64500 was already listed explicitly.<a href="#section-5-10" class="pilcrow">¶</a></p>
+<p id="section-5-11">An upstream provider can also reference the pseudo AS-SET directly. The following RPSL excerpt illustrates the origin selection component of an import policy.<a href="#section-5-11" class="pilcrow">¶</a></p>
+<div class="alignLeft art-text artwork" id="section-5-12">
+<pre>
+import: from AS64496 accept AS64496:AS-ASPA
+</pre><a href="#section-5-12" class="pilcrow">¶</a>
+</div>
+<p id="section-5-13">With the initial ASPA data, this expression selects routes originated by AS64497 and AS64498. It does not select routes originated by AS64496 or AS64500.<a href="#section-5-13" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-6">
+      <h2 id="name-security-considerations">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<p id="section-6-1">A Provider+ result can indicate that the referenced AS is a non-transparent route server. In a complex relationship, the referenced AS may provide transit for only a subset of prefixes <span>[<a href="#I-D.ietf-sidrops-aspa-verification" class="cite xref">I-D.ietf-sidrops-aspa-verification</a>]</span>. An ASPA specifies neither the prefixes covered by the agreement nor the interconnection points at which they may be advertised. Membership in a pseudo AS-SET therefore does not establish that a particular route may be advertised on a given BGP session.<a href="#section-6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="iana-considerations">
+<section id="section-7">
+      <h2 id="name-iana-considerations">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-7-1">This document requests no IANA actions.<a href="#section-7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="sec-combined-references">
+<section id="section-8">
+      <h2 id="name-references">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<div id="sec-normative-references">
+<section id="section-8.1">
+        <h3 id="name-normative-references">
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
 <dl class="references">
+<dt id="I-D.ietf-sidrops-aspa-profile">[I-D.ietf-sidrops-aspa-profile]</dt>
+        <dd>
+<span class="refAuthor">Snijders, J.</span>, <span class="refAuthor">Azimov, A.</span>, <span class="refAuthor">Uskov, E.</span>, <span class="refAuthor">Bush, R.</span>, <span class="refAuthor">Housley, R.</span>, and <span class="refAuthor">B. Maddison</span>, <span class="refTitle">"A Profile for Autonomous System Provider Authorization"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-aspa-profile-34</span>, <time datetime="2026-12-17" class="refDate">17 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-profile-34">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-profile-34</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.ietf-sidrops-aspa-verification">[I-D.ietf-sidrops-aspa-verification]</dt>
+        <dd>
+<span class="refAuthor">Azimov, A.</span>, <span class="refAuthor">Bogomazov, E.</span>, <span class="refAuthor">Bush, R.</span>, <span class="refAuthor">Patel, K.</span>, <span class="refAuthor">Snijders, J.</span>, and <span class="refAuthor">K. Sriram</span>, <span class="refTitle">"BGP AS_PATH Validation Based on Autonomous System Provider Authorization (ASPA) Objects"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-sidrops-aspa-verification-34</span>, <time datetime="2026-12-17" class="refDate">17 December 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-34">https://datatracker.ietf.org/doc/html/draft-ietf-sidrops-aspa-verification-34</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
 <dd class="break"></dd>
+<dt id="RFC2622">[RFC2622]</dt>
+        <dd>
+<span class="refAuthor">Alaettinoglu, C.</span>, <span class="refAuthor">Villamizar, C.</span>, <span class="refAuthor">Gerich, E.</span>, <span class="refAuthor">Kessens, D.</span>, <span class="refAuthor">Meyer, D.</span>, <span class="refAuthor">Bates, T.</span>, <span class="refAuthor">Karrenberg, D.</span>, and <span class="refAuthor">M. Terpstra</span>, <span class="refTitle">"Routing Policy Specification Language (RPSL)"</span>, <span class="seriesInfo">RFC 2622</span>, <span class="seriesInfo">DOI 10.17487/RFC2622</span>, <time datetime="1999-06" class="refDate">June 1999</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2622">https://www.rfc-editor.org/rfc/rfc2622</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5396">[RFC5396]</dt>
+        <dd>
+<span class="refAuthor">Huston, G.</span> and <span class="refAuthor">G. Michaelson</span>, <span class="refTitle">"Textual Representation of Autonomous System (AS) Numbers"</span>, <span class="seriesInfo">RFC 5396</span>, <span class="seriesInfo">DOI 10.17487/RFC5396</span>, <time datetime="2008-12" class="refDate">December 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5396">https://www.rfc-editor.org/rfc/rfc5396</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
-    <dd>
+      <dd>
 <span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8174">https://www.rfc-editor.org/rfc/rfc8174</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
 </div>
-<div id="acknowledgments">
-<section id="appendix-A">
-      <h2 id="name-acknowledgments">
-<a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
-      </h2>
-<p id="appendix-A-1">TODO acknowledge.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="sec-informative-references">
+<section id="section-8.2">
+        <h3 id="name-informative-references">
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="I-D.ietf-grow-routing-ops-sec-inform">[I-D.ietf-grow-routing-ops-sec-inform]</dt>
+        <dd>
+<span class="refAuthor">Fiebig, T.</span> and <span class="refAuthor">J. Haas</span>, <span class="refTitle">"Current Options for Securing Global Routing"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-ietf-grow-routing-ops-sec-inform-03</span>, <time datetime="2026-10-02" class="refDate">2 October 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-ietf-grow-routing-ops-sec-inform-03">https://datatracker.ietf.org/doc/html/draft-ietf-grow-routing-ops-sec-inform-03</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4012">[RFC4012]</dt>
+        <dd>
+<span class="refAuthor">Blunk, L.</span>, <span class="refAuthor">Damas, J.</span>, <span class="refAuthor">Parent, F.</span>, and <span class="refAuthor">A. Robachevsky</span>, <span class="refTitle">"Routing Policy Specification Language next generation (RPSLng)"</span>, <span class="seriesInfo">RFC 4012</span>, <span class="seriesInfo">DOI 10.17487/RFC4012</span>, <time datetime="2005-03" class="refDate">March 2005</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4012">https://www.rfc-editor.org/rfc/rfc4012</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5398">[RFC5398]</dt>
+        <dd>
+<span class="refAuthor">Huston, G.</span>, <span class="refTitle">"Autonomous System (AS) Number Reservation for Documentation Use"</span>, <span class="seriesInfo">RFC 5398</span>, <span class="seriesInfo">DOI 10.17487/RFC5398</span>, <time datetime="2008-12" class="refDate">December 2008</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5398">https://www.rfc-editor.org/rfc/rfc5398</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6811">[RFC6811]</dt>
+        <dd>
+<span class="refAuthor">Mohapatra, P.</span>, <span class="refAuthor">Scudder, J.</span>, <span class="refAuthor">Ward, D.</span>, <span class="refAuthor">Bush, R.</span>, and <span class="refAuthor">R. Austein</span>, <span class="refTitle">"BGP Prefix Origin Validation"</span>, <span class="seriesInfo">RFC 6811</span>, <span class="seriesInfo">DOI 10.17487/RFC6811</span>, <time datetime="2013-01" class="refDate">January 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6811">https://www.rfc-editor.org/rfc/rfc6811</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7454">[RFC7454]</dt>
+        <dd>
+<span class="refAuthor">Durand, J.</span>, <span class="refAuthor">Pepelnjak, I.</span>, and <span class="refAuthor">G. Doering</span>, <span class="refTitle">"BGP Operations and Security"</span>, <span class="seriesInfo">BCP 194</span>, <span class="seriesInfo">RFC 7454</span>, <span class="seriesInfo">DOI 10.17487/RFC7454</span>, <time datetime="2015-02" class="refDate">February 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7454">https://www.rfc-editor.org/rfc/rfc7454</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9774">[RFC9774]</dt>
+      <dd>
+<span class="refAuthor">Kumari, W.</span>, <span class="refAuthor">Sriram, K.</span>, <span class="refAuthor">Hannachi, L.</span>, and <span class="refAuthor">J. Haas</span>, <span class="refTitle">"Deprecation of AS_SET and AS_CONFED_SET in BGP"</span>, <span class="seriesInfo">RFC 9774</span>, <span class="seriesInfo">DOI 10.17487/RFC9774</span>, <time datetime="2025-05" class="refDate">May 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc9774">https://www.rfc-editor.org/rfc/rfc9774</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</div>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-B">
+<section id="appendix-A">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
