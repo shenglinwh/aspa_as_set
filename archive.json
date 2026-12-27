@@ -1,0 +1,86 @@
+{
+  "magic": "E!vIA5L86J2I",
+  "timestamp": "2026-12-27T03:26:45.277441+00:00",
+  "repo": "shenglinwh/aspa_as_set",
+  "labels": [
+    {
+      "name": "accessibility",
+      "description": "Barrier affecting people with disabilities",
+      "color": "f143ab"
+    },
+    {
+      "name": "bug",
+      "description": "Something isn't working",
+      "color": "d73a4a"
+    },
+    {
+      "name": "documentation",
+      "description": "Improvements or additions to documentation",
+      "color": "0075ca"
+    },
+    {
+      "name": "duplicate",
+      "description": "This issue or pull request already exists",
+      "color": "cfd3d7"
+    },
+    {
+      "name": "enhancement",
+      "description": "New feature or request",
+      "color": "a2eeef"
+    },
+    {
+      "name": "good first issue",
+      "description": "Good for newcomers",
+      "color": "7057ff"
+    },
+    {
+      "name": "help wanted",
+      "description": "Extra attention is needed",
+      "color": "008672"
+    },
+    {
+      "name": "invalid",
+      "description": "This doesn't seem right",
+      "color": "e4e669"
+    },
+    {
+      "name": "question",
+      "description": "Further information is requested",
+      "color": "d876e3"
+    },
+    {
+      "name": "wontfix",
+      "description": "This will not be worked on",
+      "color": "ffffff"
+    }
+  ],
+  "issues": [],
+  "pulls": [
+    {
+      "number": 1,
+      "id": "PR_kwDOWfk-j88AAAABZrBrEQ",
+      "title": "Update draft with new title and author information",
+      "url": "https://github.com/shenglinwh/aspa_as_set/pull/1",
+      "state": "OPEN",
+      "author": "shenglinwh",
+      "authorAssociation": "OWNER",
+      "assignees": [],
+      "labels": [],
+      "body": "",
+      "createdAt": "2026-12-24T02:38:26Z",
+      "updatedAt": "2026-12-24T04:45:26Z",
+      "baseRepository": "shenglinwh/aspa_as_set",
+      "baseRefName": "main",
+      "baseRefOid": "036910c51870c9875bef4dbcccfbf452e42f392c",
+      "headRepository": "shenglinwh/aspa_as_set",
+      "headRefName": "v00",
+      "headRefOid": "082c6a917cec7188fad3223849cd5e24cabd7d94",
+      "closedAt": null,
+      "mergedAt": null,
+      "mergedBy": null,
+      "mergeCommit": null,
+      "comments": [],
+      "reviews": []
+    }
+  ]
+}
